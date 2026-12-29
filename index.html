@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamSeat Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ExamSeat Planner</h1>
+    <p>Fair seating arrangement, ek click me.</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Room and students">
+      <label>Rooms <input type="number" id="rooms" value="1" min="1"></label>
+      <label>Rows <input type="number" id="rows" value="5" min="1"></label>
+      <label>Columns <input type="number" id="cols" value="6" min="1"></label>
+      <label>CSE students <input type="number" id="cse" value="15" min="0"></label>
+      <label>ECE students <input type="number" id="ece" value="15" min="0"></label>
+      <label>ME students <input type="number" id="me" value="0" min="0"></label>
+      <label>Upload CSV <input type="file" id="csvFile" accept=".csv"></label>
+      <button type="button" id="generate">Generate</button>
+    </section>
+
+    <section class="tools" aria-label="Search and print">
+      <input type="search" id="searchInput" placeholder="Roll no. search (CSE-5)" aria-label="Roll number">
+      <button type="button" id="searchBtn">Search</button>
+      <button type="button" id="printBtn">Print</button>
+    </section>
+
+    <p id="message" role="status"></p>
+    <div id="room"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
