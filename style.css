@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background-color: #f4f6fb;
+  color: #1f2937;
+  padding: 24px 16px;
+}
+
+/* heading */
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  color: #4f46e5;
+}
+
+header p {
+  color: #6b7280;
+}
+
+main {
+  max-width: 960px;
+  margin: auto;
+}
+
+/* input and search boxes */
+.controls,
+.tools {
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* columns automatically adjust according to screen size */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+input,
+button {
+  font-family: inherit;
+  font-size: 16px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+button {
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tools input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.tools button {
+  width: auto;
+}
+
+#message {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* seats grid */
+#room {
+  display: grid;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.seat {
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 4px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* different color for each branch */
+.seat.cse {
+  background-color: #dbeafe;
+}
+
+.seat.ece {
+  background-color: #dcfce7;
+}
+
+.seat.me {
+  background-color: #fef3c7;
+}
+
+.seat.highlight {
+  outline: 3px solid #ef4444;
+}
+
+/* only heading and seats in print */
+@media print {
+  header p,
+  .controls,
+  .tools {
+    display: none;
+  }
+
+  body {
+    background-color: white;
+    padding: 0;
+  }
+
+  .seat {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
